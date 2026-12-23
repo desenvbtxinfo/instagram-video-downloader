@@ -33,7 +33,7 @@ form{display:flex;gap:10px;margin-top:26px}input{flex:1;min-width:0;background:#
   CONFIGURAÇÃO: depois de publicar o backend, substitua a URL abaixo pela URL
   pública do seu serviço Render, sem barra no final.
 */
-const API_BASE_URL = "COLOQUE_A_URL_DO_BACKEND_AQUI";
+const API_BASE_URL = "https://instagram-video-backend.onrender.com";
 const form = document.getElementById("download-form");
 const input = document.getElementById("url");
 const button = document.getElementById("submit");
@@ -47,7 +47,7 @@ form.addEventListener("submit", async (event) => {
     statusBox.textContent = "Insira uma URL válida do Instagram.";
     return;
   }
-  if (API_BASE_URL === "COLOQUE_A_URL_DO_BACKEND_AQUI") {
+  if (API_BASE_URL.includes("COLOQUE_A_URL")) {
     statusBox.className = "status error";
     statusBox.textContent = "O site ainda precisa ser conectado ao backend. Siga o README do projeto para configurar a URL do serviço.";
     return;
@@ -55,7 +55,7 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   button.textContent = "Processando...";
   statusBox.className = "status";
-  statusBox.textContent = "Tentando obter o vídeo. Isso pode levar alguns instantes.";
+  statusBox.textContent = "Tentando obter o vídeo. Na primeira vez pode levar até 1 minuto, pois o serviço gratuito precisa acordar.";
   try {
     const response = await fetch(`${API_BASE_URL}/download`, {
       method: "POST",
@@ -80,7 +80,7 @@ form.addEventListener("submit", async (event) => {
     statusBox.textContent = "Download iniciado.";
   } catch (error) {
     statusBox.className = "status error";
-    statusBox.textContent = error.message || "Falha de conexão com o serviço de download.";
+    statusBox.textContent = (error instanceof TypeError ? "Não consegui falar com o serviço. Se ele estava inativo, aguarde cerca de 1 minuto e tente de novo." : error.message) || "Falha de conexão com o serviço de download.";
   } finally {
     button.disabled = false;
     button.textContent = "Baixar vídeo";
