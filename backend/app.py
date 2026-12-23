@@ -8,7 +8,7 @@ import yt_dlp
 app = Flask(__name__)
 # Em produção, restrinja origins ao domínio do seu GitHub Pages.
 allowed_origin = os.environ.get("FRONTEND_ORIGIN", "*")
-CORS(app, resources={r"/download": {"origins": allowed_origin}})
+CORS(app, resources={r"/download": {"origins": allowed_origin, "expose_headers": ["Content-Disposition"]}})
 
 ALLOWED_HOSTS = {"instagram.com", "www.instagram.com", "m.instagram.com"}
 MAX_URL_LENGTH = 2000
